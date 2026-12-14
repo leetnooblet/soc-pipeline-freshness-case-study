@@ -64,19 +64,18 @@ not live decoders, rule precedence, collection, or alert routing.
 Private rule files, identifiers, and fixtures are not included in this
 repository.
 
-## Loaded is not live-proven
+## Loaded first
 
 The detection-only rules were later loaded on a lab Wazuh manager after a
 backup, a collision check, and a successful Wazuh configuration test. The
 manager was restarted, expected daemons returned, natural ingestion
-resumed, and no matching alerts were present at the final check.
+resumed, and no matching alerts were present at that check.
 
-That status is deliberately **loaded, not live-proven**. No synthetic live
-event was generated for this chapter. Real decoder fields and precedence,
-endpoint inclusion in practice, Linux and web-log collection, IIS W3C
-coverage, container and firewall feeds, and downstream case routing for a
-real match remain unverified. A baseline period should precede paging, and
-the low-specificity user-agent signal should remain context only.
+At that point the status was deliberately **loaded, not live-proven**.
+Offline fixtures had not established real decoder fields, rule precedence,
+endpoint collection, forwarding, or downstream case routing. A later
+approved benign proof narrowed that uncertainty; it did not remove it for
+the whole pack.
 
 Collection gaps matter as much as strings:
 
@@ -91,22 +90,61 @@ Collection gaps matter as much as strings:
 The manager restart also tested the lesson from the earlier forwarding
 incident, though not cleanly.
 
-On two post-restart checks, Wazuh and Graylog held the same newest natural
+On post-restart checks, Wazuh and Graylog held the same newest natural
 alert, with no timestamp lag and no unread bytes at those moments. Data
 flow and forwarder offset advancement were therefore proven for those
 checks. At the same time, the Fluent Bit tail resumed logging recurring
 “no such file or directory” errors.
 
-Those facts must be reported separately:
+Diagnosis found a narrower version of the earlier failure. The forwarder
+still held a deleted pre-restart hardlink directory entry for the same live
+alert file. Under stat polling it kept reading that file, so indexed data
+stayed fresh, while its tail state kept reporting the missing old entry.
+That differs from the earlier inotify failure, where forwarding stopped.
+
+Configuration and forwarder state were backed up first. The smallest
+evidence-based repair was to restart only the forwarder, with no
+configuration change, state reset, or history replay. It reopened the live
+alert path with offset continuity. A checked window showed no duplicate
+alert identifiers, forwarding stayed fresh with no unread bytes, and no
+further tail errors appeared through the short observation and benign
+proof that followed.
+
+Those facts still must be reported separately:
 
 - **Freshness:** current in the checks performed.
-- **Error state:** not clean.
-- **Recurrence prevention:** not proven over time or rotation.
+- **Error state:** cleared for that short observation, not proven durable.
+- **Recurrence prevention:** not proven through the next manager restart or
+  rotation. Based on the mechanism, the error noise may return after a
+  future manager restart even if stat polling keeps data fresh.
 
-Calling the pipeline simply “healthy” would hide the error signal. Calling
-it “broken” would contradict the indexed data. A useful freshness check
+Calling the pipeline simply “healthy” would hide that limit. Calling it
+“broken” would contradict the indexed data. A useful freshness check
 should preserve both states, alert on stale data, and make recurring
 forwarder errors visible without auto-repairing or restarting anything.
+
+## A narrow benign live proof
+
+Only after forwarding was fresh did a benign proof run on a lab Windows
+host. It used inert local echo markers carrying the two public Windows
+fingerprint strings, plus an ordinary control. No CyberStrike code was
+downloaded, cloned, executed, or contacted. No scheduled task or WMI
+object was created, and there was no persistence, network traffic to an
+indicator, credential, account, or endpoint configuration change.
+
+Both Windows Sysmon process-creation fingerprint rules fired at high
+severity and reached Wazuh, Graylog, and downstream case collection. The
+ordinary control did not fire either fingerprint rule. For those inert
+shapes, that proves endpoint process collection, decoder fields, rule
+precedence, forwarding, indexing, and downstream case collection.
+
+It does not prove the rest of the pack. Linux and container shapes, the
+exact web user agent, the truncated-user-agent context signal, IIS W3C,
+API-only task or WMI creation, container and firewall feeds, current
+upstream defaults, real CyberStrike behavior, and AI investigation remain
+unproven. A baseline period should still precede paging, and the
+low-specificity user-agent signal should remain context only and never
+page by itself.
 
 ## Public sources
 
