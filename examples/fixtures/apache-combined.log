@@ -1,0 +1,6 @@
+# SYNTHETIC DEFENSIVE FIXTURE - invented lines, documentation address, no traffic sent
+192.0.2.20 - - [14/Dec/2026:09:30:00 +0000] "GET / HTTP/1.1" 200 123 "-" "artex-enrich/1.0"
+192.0.2.20 - - [14/Dec/2026:09:31:00 +0000] "GET /zzz-nonexistent-example HTTP/1.1" 404 123 "-" "SyntheticDemo/1.0"
+192.0.2.20 - - [14/Dec/2026:09:32:00 +0000] "GET /?marker=SYNTHETIC_WRITE_PROBE HTTP/1.1" 200 123 "-" "SyntheticDemo/1.0"
+192.0.2.20 - - [14/Dec/2026:09:33:00 +0000] "GET / HTTP/1.1" 200 123 "-" "artex-auth-pentest"
+192.0.2.20 - - [14/Dec/2026:09:34:00 +0000] "GET /news/framework-report HTTP/1.1" 200 123 "-" "Mozilla/5.0 (Synthetic Browser)"

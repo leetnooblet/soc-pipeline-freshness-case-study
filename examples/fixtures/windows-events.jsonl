@@ -1,0 +1,7 @@
+{"synthetic": true, "case_id": "file-marker", "channel": "Sysmon", "event_id": 11, "image": "C:\\Windows\\System32\\inetsrv\\w3wp.exe", "target_filename": "C:\\inetpub\\example\\synthetic-probe.txt"}
+{"synthetic": true, "case_id": "process-marker", "channel": "Sysmon", "event_id": 1, "image": "C:\\Windows\\System32\\cmd.exe", "command_line": "SYNTHETIC-FIXTURE label=synthetic-probe"}
+{"synthetic": true, "case_id": "intent-marker", "channel": "Sysmon", "event_id": 1, "parent_image": "C:\\Windows\\System32\\inetsrv\\w3wp.exe", "image": "C:\\Windows\\System32\\cmd.exe", "command_line": "SYNTHETIC-FIXTURE intent-marker=artex-0000"}
+{"synthetic": true, "case_id": "compiler-context", "channel": "Sysmon", "event_id": 1, "parent_image": "C:\\Windows\\System32\\inetsrv\\w3wp.exe", "image": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\vbc.exe"}
+{"synthetic": true, "case_id": "web-content", "channel": "Sysmon", "event_id": 11, "image": "C:\\Windows\\System32\\inetsrv\\w3wp.exe", "target_filename": "C:\\inetpub\\example\\synthetic.aspx"}
+{"synthetic": true, "case_id": "ordinary-control", "channel": "Sysmon", "event_id": 1, "image": "C:\\Windows\\System32\\cmd.exe", "command_line": "SYNTHETIC-FIXTURE ordinary-admin-check"}
+{"synthetic": true, "case_id": "deployment-control", "channel": "Sysmon", "event_id": 11, "image": "C:\\Windows\\System32\\msdeploy.exe", "target_filename": "C:\\inetpub\\example\\Default.aspx"}

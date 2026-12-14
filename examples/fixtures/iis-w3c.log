@@ -1,0 +1,22 @@
+# SYNTHETIC DEFENSIVE FIXTURE - invented lines, documentation addresses, no traffic sent
+#Software: Microsoft Internet Information Services 10.0
+#Version: 1.0
+#Fields: date time s-ip cs-method cs-uri-stem cs-uri-query s-port cs-username c-ip cs(User-Agent) sc-status sc-substatus sc-win32-status time-taken
+2026-12-14 09:00:00 192.0.2.10 GET /Default.aspx - 80 - 192.0.2.20 Mozilla/5.0+(Synthetic+Browser) 200 0 0 5
+2026-12-14 09:01:00 192.0.2.10 GET /news/framework-report - 80 - 192.0.2.20 Mozilla/5.0+(Synthetic+Browser) 200 0 0 5
+2026-12-14 09:02:00 192.0.2.10 GET /Default.aspx - 80 - 192.0.2.20 artex-auth-pentest 200 0 0 5
+2026-12-14 09:03:00 192.0.2.10 GET /Default.aspx - 80 - 192.0.2.20 artex-enrich/1.0 200 0 0 5
+2026-12-14 09:04:00 192.0.2.10 GET /zzz-nonexistent-example - 80 - 192.0.2.20 SyntheticDemo/1.0 404 0 0 5
+2026-12-14 09:05:00 192.0.2.10 GET /Default.aspx marker=SYNTHETIC_WRITE_PROBE 80 - 192.0.2.20 SyntheticDemo/1.0 200 0 0 5
+2026-12-14 09:10:00 192.0.2.10 GET /api/demo/a - 80 - 192.0.2.20 SyntheticDemo/1.0 404 0 0 3
+2026-12-14 09:10:02 192.0.2.10 GET /api/demo/b - 80 - 192.0.2.20 SyntheticDemo/1.0 404 0 0 3
+2026-12-14 09:10:04 192.0.2.10 GET /api/demo/c - 80 - 192.0.2.20 SyntheticDemo/1.0 404 0 0 3
+2026-12-14 09:10:06 192.0.2.10 GET /api/demo/d - 80 - 192.0.2.20 SyntheticDemo/1.0 404 0 0 3
+2026-12-14 09:10:08 192.0.2.10 GET /api/demo/e - 80 - 192.0.2.20 SyntheticDemo/1.0 404 0 0 3
+2026-12-14 09:10:10 192.0.2.10 GET /api/demo/f - 80 - 192.0.2.20 SyntheticDemo/1.0 404 0 0 3
+2026-12-14 09:10:12 192.0.2.10 GET /api/demo/g - 80 - 192.0.2.20 SyntheticDemo/1.0 404 0 0 3
+2026-12-14 09:10:14 192.0.2.10 GET /api/demo/h - 80 - 192.0.2.20 SyntheticDemo/1.0 404 0 0 3
+2026-12-14 09:10:16 192.0.2.10 GET /api/demo/i - 80 - 192.0.2.20 SyntheticDemo/1.0 404 0 0 3
+2026-12-14 09:10:18 192.0.2.10 GET /api/demo/j - 80 - 192.0.2.20 SyntheticDemo/1.0 404 0 0 3
+2026-12-14 09:10:20 192.0.2.10 GET /api/demo/k - 80 - 192.0.2.20 SyntheticDemo/1.0 404 0 0 3
+2026-12-14 09:10:22 192.0.2.10 GET /api/demo/l - 80 - 192.0.2.20 SyntheticDemo/1.0 404 0 0 3
