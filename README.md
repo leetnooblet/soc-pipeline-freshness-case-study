@@ -1,6 +1,6 @@
 # SOC pipeline freshness case study
 
-A sanitized, defensive case study from a small lab security operations center (SOC): how synthetic behavior tests, one benign live proof, and an AI-SOC gap analysis exposed a quiet log-forwarding failure — and how a read-only freshness check now watches for it. A follow-up chapter applies the same discipline to public CyberStrike fingerprints without running the offensive tool.
+A sanitized, defensive case study from a small lab security operations center (SOC): how synthetic behavior tests, benign live proofs, and an AI-SOC gap analysis exposed a quiet log-forwarding failure — and how a read-only freshness check now watches for it. A follow-up chapter applies the same discipline to public CyberStrike fingerprints without running the offensive tool.
 
 The central lesson is simple: **a running forwarder is not a healthy pipeline.** Compare the newest source alert with the newest indexed document and the forwarder offset, and report data freshness separately from forwarder errors.
 
@@ -21,7 +21,7 @@ Sanitized examples are in [`examples/`](examples/). All log lines are invented. 
 - No attack-framework code, archive, fork, sample, proof of concept, exploit payload, credential, or attacker-infrastructure contact.
 - No production, employer, client, or personal data.
 - No private hostnames, addresses, account names, alert identifiers, or environment-specific paths. Public project and source names remain where attribution requires them.
-- Private detection files are not included. The behavior-demo detections remained design notes; a later detection-only fingerprint pack is described only at capability level and was loaded, not live-proven.
+- Private detection files are not included. The behavior-demo detections remained design notes; a later detection-only fingerprint pack is described only at capability level; a narrow benign proof covered its two Windows process-creation shapes, while the rest remains unproven.
 - The freshness check is read-only and never repairs, restarts, or changes a system.
 
 ## License
