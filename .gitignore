@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+*.pem
+*.key
+*.crt
+*.db
+*.sqlite*
+*.log
+!examples/fixtures/*.log
